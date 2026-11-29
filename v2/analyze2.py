@@ -24,7 +24,7 @@ Adversaries and the questions each one asks
   Cost: uncached prompt tokens computed, time to first token, inter-token latency.
 Usage: python analyze2.py <run_dir> [--merge 1,4] [--quick]
 """
-import glob, json, os, re, sys
+import gc, glob, json, os, re, resource, sys
 import numpy as np
 from sklearn.metrics import roc_auc_score
 from sklearn.linear_model import LogisticRegression
@@ -114,11 +114,21 @@ class HostTrace:
                 lo = max(0, a - background)
                 self.bg[r["rid"]] = np.unique(np.concatenate([self.sl(i) for i in range(lo, a)])) if a > lo else None
 
+    def with_background(self, background, reqs):
+        """same trace (bits, slices, k, windows, slice cache shared, not copied) with background subtraction"""
+        v = object.__new__(HostTrace)
+        v.__dict__.update(self.__dict__)
+        v.cache, v.background, v.bg = {}, background, {}
+        for r in reqs:
+            a = v.rng[r["rid"]][0]; lo = max(0, a - background)
+            v.bg[r["rid"]] = np.unique(np.concatenate([v.sl(i) for i in range(lo, a)])) if a > lo else None
+        return v
+
     def sl(self, i):
         """monitored KV pages accessed in slice i"""
         v = self._sl.get(i)
         if v is None:
-            v = self._sl[i] = self.mon[np.nonzero(np.unpackbits(self.bits[i])[:self.mon.size])[0]]
+            v = self._sl[i] = self.mon[np.nonzero(np.unpackbits(self.bits[i])[:self.mon.size])[0]].astype(np.int32)
         return v
 
     def weights(self, ranges):
@@ -336,7 +346,12 @@ def main():
     loads = sorted({l for l, _ in runs}, key=float)
     res = {}
     for (load, setting), f in sorted(runs.items()):
-        d = json.load(open(f)); R = d["requests"]
+        cache_f = os.path.join(RUN, f"analysis-{setting}-L{load}.json")   # finished runs are not redone
+        if os.path.exists(cache_f):
+            res[f"{setting}-L{load}"] = json.load(open(cache_f))
+            print(f"cached {setting} load {load}", flush=True)
+            continue
+        d = json.load(open(f)); R = d["requests"]; del d
         for k, r in enumerate(R):
             r["rid"] = k
         npz = f.replace("replay-", "trace-").replace(".json", ".npz")
@@ -344,10 +359,14 @@ def main():
              "network": network_attacks(R, np.random.default_rng(1))}
         if os.path.exists(npz):
             for m in MERGES:
-                trs = {OVERLAPS[0]: HostTrace(npz, R, m), OVERLAPS[1]: HostTrace(npz, R, m, background=BG_SLICES)}
+                base = HostTrace(npz, R, m)
+                trs = {OVERLAPS[0]: base, OVERLAPS[1]: base.with_background(BG_SLICES, R)}
                 e[f"host_merge{m}"] = host_attacks(R, trs, np.random.default_rng(2))
+                del base, trs; gc.collect()
+        json.dump(e, open(cache_f, "w"), default=float)
         res[f"{setting}-L{load}"] = e
-        print(f"analyzed {setting} load {load}", flush=True)
+        del R; gc.collect()
+        print(f"analyzed {setting} load {load} (peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20:.1f} GB)", flush=True)
     json.dump(res, open(os.path.join(RUN, "summary.json"), "w"), indent=1, default=float)
     md = report(res, loads)
     open(os.path.join(RUN, "summary.md"), "w").write(md)

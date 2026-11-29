@@ -1,4 +1,6 @@
 # timeout: 10800
+# NOTE: this run had transparent huge pages on, so its tracer results were invalid and results/v2-main was deleted.
+# Its workload.json and pregen.json (valid; the tracer is not involved) were kept as results/main/{workload,pregen}.json.
 # 1) pre-generation + capacity for the MAIN run (run_all.sh will reuse these and skip both steps)
 # 2) tracer slowdown at 90% load with realistic think times: no tracer vs 25 ms slices (same sessions, same seed)
 set -u

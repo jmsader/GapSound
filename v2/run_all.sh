@@ -10,6 +10,12 @@
 #   5. PRESSURE=1 adds the memory-pressure pass (smaller KV cache, load 0.5)
 #   6. analyze2.py  : all adversaries x all defense combinations (padding applied post hoc)
 set -u
+# Same environment the job runner provides: run as root, but with the user's venv (~/gs), model cache and allocator
+USER_HOME=$(getent passwd "${SUDO_USER:-$USER}" | cut -d: -f6)
+[ -x "$USER_HOME/gs/bin/python" ] || { echo "venv not found at $USER_HOME/gs (run setup.sh first)"; exit 1; }
+export HOME=$USER_HOME HF_HOME=$USER_HOME/.cache/huggingface VIRTUAL_ENV=$USER_HOME/gs PYTHONUNBUFFERED=1
+export PATH="$USER_HOME/gs/bin:$USER_HOME/.local/bin:$PATH"
+export LD_PRELOAD=/usr/lib/aarch64-linux-gnu/libtcmalloc_minimal.so.4
 cd /mnt/gapsound/v2
 source serve.sh
 RUN=${RUN:-/mnt/gapsound/results/v2-$(date +%Y%m%d-%H%M%S)}
@@ -66,7 +72,7 @@ one_run() {  # one_run <setting> <load> <kv_gb> <outdir>
   rm -f /tmp/gs_stop
   taskset -c $TRACER_CPU python slicer.py $SRV_PID $SLICE_MS $OUT/trace-$S-L$L.npz /tmp/gs_stop > $OUT/logs/slicer-$S-L$L.log 2>&1 &
   local TP=$!
-  sleep 3
+  sleep 5                                         # tracer runs its idle check before any traffic
   kill -0 $TP 2>/dev/null || { echo "TRACER_FAILED"; cat $OUT/logs/slicer-$S-L$L.log; stop_server; return 1; }
   taskset -c $CLIENT_CPUS python replay.py $RUN/pregen.json $S $L $CAP $OUT/replay-$S-L$L.json.tmp $SEED $N_PROBE $(nsess $L)
   local rc=$?
@@ -90,5 +96,7 @@ if [ "$PRESSURE" = 1 ]; then
   done
 fi
 # 6. analysis
-python analyze2.py $RUN && [ "$PRESSURE" = 1 ] && python analyze2.py $RUN/pressure
-echo "ALL_DONE $(date +%T) -> $RUN/summary.md"
+ok=1
+python analyze2.py $RUN || ok=0
+if [ "$PRESSURE" = 1 ]; then python analyze2.py $RUN/pressure || ok=0; fi
+[ $ok = 1 ] && echo "ALL_DONE $(date +%T) -> $RUN/summary.md" || echo "ANALYSIS_FAILED (runs are saved; rerun the same command to redo only the analysis)"

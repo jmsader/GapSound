@@ -28,7 +28,8 @@ Traffic: simulated chat sessions at 10/50/90% of server capacity, plus a memory-
 - `hostview.py` — page-tracking helpers (pagemap, idle-page bitmap) shared by both versions
 - `run_exp.*`, `analyze.py`, `smoke.sh`, `trace_check.*` — the earlier, sequential version (checkpoint)
 - `setup.sh` — VM setup (vLLM CPU build, Python env); `runner.py` — runs job scripts dropped into `jobs/`
-- `results/` — summaries of finished runs
+- `results/main/` — **the paper's run**: `summary.md`, `pressure/summary.md`, `figures/` (made by `v2/make_figures.py`)
+- `results/` — other runs (earlier versions and tests)
 
 ## Running
 Inside an Ubuntu VM (tested: UTM on Apple silicon, 16 vCPUs, 16 GB RAM) with this folder at `/mnt/gapsound`:
@@ -36,7 +37,7 @@ Inside an Ubuntu VM (tested: UTM on Apple silicon, 16 vCPUs, 16 GB RAM) with thi
     bash setup.sh                          # once
     sudo bash v2/run_all.sh                # full run, ~15 h; resumable with RUN=<results dir>
 
-The model is Qwen2.5-0.5B-Instruct served by vLLM on CPU. Results land in `results/v2-<timestamp>/summary.md`.
+The model is Qwen2.5-0.5B-Instruct served by vLLM on CPU. Results land in `results/v2-<timestamp>/summary.md` (the paper's run is `results/main/`).
 
 ## Limitations
 The host is emulated from inside the guest (Linux idle-page tracking, not real nested page tables); user messages

@@ -1,0 +1,1386 @@
+{
+ "nocache-L0.5": {
+  "setting": "nocache",
+  "load": 0.5,
+  "cost": {
+   "uncached prompt tokens": 295437.0,
+   "prompt tokens": 295437.0,
+   "cache hit fraction": 0.0,
+   "TTFT mean s": 2.101363221632688,
+   "TTFT p50 s": 1.5479926934967807,
+   "TTFT p90 s": 4.722184634900623,
+   "ITL mean ms": 79.90161683591938,
+   "ITL p90 ms": 71.46000000000186,
+   "achieved req/s": 0.21426128443909462,
+   "duration s": 2221.5866074270016
+  },
+  "probe": {
+   "same_org": {
+    "raw TTFT": {
+     "auc": 0.43923611111111105,
+     "ci95": [
+      0.26326292186074796,
+      0.5992608695652173
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.3697916666666667,
+     "ci95": [
+      0.20189108730775399,
+      0.518800833501378
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     0.0,
+     0.0
+    ]
+   },
+   "cross_org": {
+    "raw TTFT": {
+     "auc": 0.5677083333333333,
+     "ci95": [
+      0.41309800680263475,
+      0.7387183129370629
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.5677083333333334,
+     "ci95": [
+      0.4010096533900882,
+      0.7366928904428904
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "network": {
+   "unpadded": {
+    "app (macro OvR)": 0.608855637574342,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 262.9334926253526
+   },
+   "padded": {
+    "app (macro OvR)": 0.6168858924945132,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 286.6828394118606
+   }
+  },
+  "host_merge1": {
+   "n_requests": 332,
+   "slice_cycle_ms": 16.01748999382835,
+   "mean_slices_per_window": 127.72289156626506,
+   "mean_pages_per_window": {
+    "page overlap": 1906.3373493975903,
+    "page overlap, bg-subtracted": 1480.8584337349398
+   },
+   "mean_k": 1.1302448447950357,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.6245685964907084,
+     "ci95": [
+      0.6006584919641941,
+      0.6491667187285434
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.6170784687804576,
+     "ci95": [
+      0.5926581300505955,
+      0.6457927378026436
+     ]
+    },
+    "length": {
+     "auc": 0.43432742526535945,
+     "ci95": [
+      0.4094164637760638,
+      0.4576206027386452
+     ]
+    },
+    "timing": {
+     "auc": 0.46051454403796654,
+     "ci95": [
+      0.435389045350042,
+      0.48536614352532814
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.714806360924396,
+     "ci95": [
+      0.6944513089048032,
+      0.7367159480434912
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.7841493833707093
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.7848537005163512
+    },
+    "page overlap: mean pos/neg": [
+     0.47431620721525775,
+     0.37241717249664846
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.7835761536433415
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.3643178992657108,
+     0.2768871065643862
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.508453375,
+     "ci95": [
+      0.49984763094310725,
+      0.5167326631639527
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.5109938549999999,
+     "ci95": [
+      0.5027804506913952,
+      0.5195286971537691
+     ]
+    },
+    "length": {
+     "auc": 0.5429771349999999,
+     "ci95": [
+      0.5342625470187788,
+      0.5516116451325922
+     ]
+    },
+    "timing": {
+     "auc": 0.51340882,
+     "ci95": [
+      0.5056657516041639,
+      0.5230054563447275
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.51824413,
+     "ci95": [
+      0.5098565340605918,
+      0.5277797963184209
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.53931304
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.53831516
+    },
+    "page overlap: mean pos/neg": [
+     0.3880438801955189,
+     0.3800629561240386
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.53796417
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.29245818545193963,
+     0.2832704426879237
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.037229938271604944,
+    "page overlap, bg-subtracted acc": 0.026041666666666668,
+    "timing proximity acc": 0.020833333333333332,
+    "chance": 0.012019426642985831,
+    "mean candidates": 130.421875,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  },
+  "host_merge4": {
+   "n_requests": 332,
+   "slice_cycle_ms": 64.24381599936169,
+   "mean_slices_per_window": 32.69578313253012,
+   "mean_pages_per_window": {
+    "page overlap": 1949.5240963855422,
+    "page overlap, bg-subtracted": 1087.2259036144578
+   },
+   "mean_k": 1.133766537876127,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.6269359463919115,
+     "ci95": [
+      0.6032125636872904,
+      0.6524407104864044
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.6036027562425754,
+     "ci95": [
+      0.5793690106063414,
+      0.6301030106106471
+     ]
+    },
+    "length": {
+     "auc": 0.43432742526535945,
+     "ci95": [
+      0.4094164637760638,
+      0.4576206027386452
+     ]
+    },
+    "timing": {
+     "auc": 0.46051454403796654,
+     "ci95": [
+      0.435389045350042,
+      0.48536614352532814
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.714806360924396,
+     "ci95": [
+      0.6944513089048032,
+      0.7367159480434912
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.7841493833707093
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.7850773637949882
+    },
+    "page overlap: mean pos/neg": [
+     0.47411033925270446,
+     0.3657600366885329
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.7834732092866179
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.2877518682649452,
+     0.20276156544470617
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.507997715,
+     "ci95": [
+      0.4990273225488752,
+      0.516320745105061
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.50817585,
+     "ci95": [
+      0.4997564143381664,
+      0.5175858208687864
+     ]
+    },
+    "length": {
+     "auc": 0.5429771349999999,
+     "ci95": [
+      0.5342625470187788,
+      0.5516116451325922
+     ]
+    },
+    "timing": {
+     "auc": 0.51340882,
+     "ci95": [
+      0.5056657516041639,
+      0.5230054563447275
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.51824413,
+     "ci95": [
+      0.5098565340605918,
+      0.5277797963184209
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.53931304
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.5383323600000001
+    },
+    "page overlap: mean pos/neg": [
+     0.38178180117143945,
+     0.373709479721334
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.5386043699999999
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.21901107906805437,
+     0.21256898069493135
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.02517361111111111,
+    "page overlap, bg-subtracted acc": 0.03772475850789104,
+    "timing proximity acc": 0.020833333333333332,
+    "chance": 0.012019426642985831,
+    "mean candidates": 130.421875,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  }
+ },
+ "orgsalt-L0.5": {
+  "setting": "orgsalt",
+  "load": 0.5,
+  "cost": {
+   "uncached prompt tokens": 89997.0,
+   "prompt tokens": 295437.0,
+   "cache hit fraction": 0.6953766792920318,
+   "TTFT mean s": 0.6189748113886828,
+   "TTFT p50 s": 0.5405739289999474,
+   "TTFT p90 s": 1.0477432300023795,
+   "ITL mean ms": 44.515996314243004,
+   "ITL p90 ms": 42.430000000003076,
+   "achieved req/s": 0.22164946959791848,
+   "duration s": 2147.535028454993
+  },
+  "probe": {
+   "same_org": {
+    "raw TTFT": {
+     "auc": 0.8819444444444444,
+     "ci95": [
+      0.7571898471898472,
+      0.983478640924293
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.8506944444444444,
+     "ci95": [
+      0.7355788655788655,
+      0.9599384621730356
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     736.0,
+     234.66666666666666
+    ]
+   },
+   "cross_org": {
+    "raw TTFT": {
+     "auc": 0.5555555555555556,
+     "ci95": [
+      0.38857859347442686,
+      0.7253882575757574
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.4809027777777778,
+     "ci95": [
+      0.3126467391304348,
+      0.6364501798703353
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     197.33333333333334,
+     160.0
+    ]
+   }
+  },
+  "network": {
+   "unpadded": {
+    "app (macro OvR)": 0.6174881183994085,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 262.91457616298413
+   },
+   "padded": {
+    "app (macro OvR)": 0.5290199067016289,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 286.6544214218384
+   }
+  },
+  "host_merge1": {
+   "n_requests": 332,
+   "slice_cycle_ms": 15.16550999804167,
+   "mean_slices_per_window": 41.0722891566265,
+   "mean_pages_per_window": {
+    "page overlap": 1141.0030120481927,
+    "page overlap, bg-subtracted": 732.8222891566265
+   },
+   "mean_k": 1.0286478563576402,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.7857294681553854,
+     "ci95": [
+      0.7661251379517723,
+      0.803845861191836
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.8877876887436641,
+     "ci95": [
+      0.8745818274701354,
+      0.9004509426539834
+     ]
+    },
+    "length": {
+     "auc": 0.43691880874864103,
+     "ci95": [
+      0.4134226867188247,
+      0.46151164221867946
+     ]
+    },
+    "timing": {
+     "auc": 0.49489795918367346,
+     "ci95": [
+      0.4715665947677719,
+      0.5226148423456943
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.7401410411747803,
+     "ci95": [
+      0.7203669721914278,
+      0.7584137117840377
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.800690838100373
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.8411872224575707
+    },
+    "page overlap: mean pos/neg": [
+     0.3787095259159531,
+     0.1809059046240694
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.9030730741999222
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.37037454526488855,
+     0.09355197485539904
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.61267753,
+     "ci95": [
+      0.604925446612724,
+      0.6212066510306183
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.65041244,
+     "ci95": [
+      0.6421383228931813,
+      0.6589034129617868
+     ]
+    },
+    "length": {
+     "auc": 0.548794545,
+     "ci95": [
+      0.5393932160893806,
+      0.5589153257872563
+     ]
+    },
+    "timing": {
+     "auc": 0.50142782,
+     "ci95": [
+      0.4928225848648675,
+      0.5106990772089997
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.51534189,
+     "ci95": [
+      0.5074097878566461,
+      0.524106880667632
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.53746932
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.60487427
+    },
+    "page overlap: mean pos/neg": [
+     0.22146670811113786,
+     0.1656838416686573
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.63399275
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.13952006176723716,
+     0.07368686173594513
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.28125,
+    "page overlap, bg-subtracted acc": 0.5,
+    "timing proximity acc": 0.010416666666666666,
+    "chance": 0.011875473576511725,
+    "mean candidates": 132.44270833333334,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  },
+  "host_merge4": {
+   "n_requests": 332,
+   "slice_cycle_ms": 60.529219001182355,
+   "mean_slices_per_window": 11.033132530120483,
+   "mean_pages_per_window": {
+    "page overlap": 1182.210843373494,
+    "page overlap, bg-subtracted": 534.4909638554217
+   },
+   "mean_k": 1.0308395872420262,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.7904604649233768,
+     "ci95": [
+      0.7723507712260066,
+      0.8092754321504824
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.9288702634486805,
+     "ci95": [
+      0.9172095445736004,
+      0.9402699568675471
+     ]
+    },
+    "length": {
+     "auc": 0.43691880874864103,
+     "ci95": [
+      0.4134226867188247,
+      0.46151164221867946
+     ]
+    },
+    "timing": {
+     "auc": 0.49489795918367346,
+     "ci95": [
+      0.4715665947677719,
+      0.5226148423456943
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.7401410411747803,
+     "ci95": [
+      0.7203669721914278,
+      0.7584137117840377
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.800690838100373
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.8387558100609963
+    },
+    "page overlap: mean pos/neg": [
+     0.3625124797283577,
+     0.16107642079741805
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.9423659723724008
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.5129563805365303,
+     0.061609805367386916
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.6235849950000001,
+     "ci95": [
+      0.6163148707718719,
+      0.6315757692675916
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.611013225,
+     "ci95": [
+      0.6036035592418643,
+      0.6186946904278546
+     ]
+    },
+    "length": {
+     "auc": 0.548794545,
+     "ci95": [
+      0.5393932160893806,
+      0.5589153257872563
+     ]
+    },
+    "timing": {
+     "auc": 0.50142782,
+     "ci95": [
+      0.4928225848648675,
+      0.5106990772089997
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.51534189,
+     "ci95": [
+      0.5074097878566461,
+      0.524106880667632
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.53746932
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.6061104
+    },
+    "page overlap: mean pos/neg": [
+     0.2037911063860597,
+     0.14668721981641403
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.61664567
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.12316962180290585,
+     0.03398705182839805
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.22916666666666666,
+    "page overlap, bg-subtracted acc": 0.5680423818713664,
+    "timing proximity acc": 0.010416666666666666,
+    "chance": 0.011875473576511725,
+    "mean candidates": 132.44270833333334,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  }
+ },
+ "salted-L0.5": {
+  "setting": "salted",
+  "load": 0.5,
+  "cost": {
+   "uncached prompt tokens": 117517.0,
+   "prompt tokens": 295437.0,
+   "cache hit fraction": 0.6022265322217596,
+   "TTFT mean s": 0.8248077626988571,
+   "TTFT p50 s": 0.690464785999211,
+   "TTFT p90 s": 1.280696004298807,
+   "ITL mean ms": 54.2210200268055,
+   "ITL p90 ms": 46.87000000000019,
+   "achieved req/s": 0.2163350911543684,
+   "duration s": 2200.2902879050016
+  },
+  "probe": {
+   "same_org": {
+    "raw TTFT": {
+     "auc": 0.3385416666666667,
+     "ci95": [
+      0.191129981884058,
+      0.49523223689890356
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.48611111111111105,
+     "ci95": [
+      0.30585664335664337,
+      0.6592273307790549
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     106.66666666666667,
+     208.0
+    ]
+   },
+   "cross_org": {
+    "raw TTFT": {
+     "auc": 0.576388888888889,
+     "ci95": [
+      0.4204582917082917,
+      0.7354040404040404
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.484375,
+     "ci95": [
+      0.33028895914332346,
+      0.6449694055944055
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     165.33333333333334,
+     69.33333333333333
+    ]
+   }
+  },
+  "network": {
+   "unpadded": {
+    "app (macro OvR)": 0.6546395610970964,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 262.88468528617915
+   },
+   "padded": {
+    "app (macro OvR)": 0.6053050253092438,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 286.62747925057096
+   }
+  },
+  "host_merge1": {
+   "n_requests": 332,
+   "slice_cycle_ms": 15.275822497642366,
+   "mean_slices_per_window": 52.74096385542169,
+   "mean_pages_per_window": {
+    "page overlap": 1304.237951807229,
+    "page overlap, bg-subtracted": 869.3493975903615
+   },
+   "mean_k": 1.0399130987858127,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.877618785937949,
+     "ci95": [
+      0.8640210169649146,
+      0.889579652614738
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.9587467154084743,
+     "ci95": [
+      0.9518875901569258,
+      0.9643337182747299
+     ]
+    },
+    "length": {
+     "auc": 0.4335146092113722,
+     "ci95": [
+      0.40957059576995203,
+      0.4586546754640064
+     ]
+    },
+    "timing": {
+     "auc": 0.5246081448982554,
+     "ci95": [
+      0.49944589124597166,
+      0.5535716865894548
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.7376133498834284,
+     "ci95": [
+      0.7188945808548123,
+      0.7569576006483051
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.8005641943233964
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.8870278260818045
+    },
+    "page overlap: mean pos/neg": [
+     0.3418400847984423,
+     0.09219238365599931
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.9599990816474653
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.38126187128427463,
+     0.03936060580378265
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.50031836,
+     "ci95": [
+      0.4917007715535286,
+      0.5087446765091365
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.499329935,
+     "ci95": [
+      0.49229859013313365,
+      0.5064902207897382
+     ]
+    },
+    "length": {
+     "auc": 0.55484362,
+     "ci95": [
+      0.5454378733336179,
+      0.5642155668710135
+     ]
+    },
+    "timing": {
+     "auc": 0.52655401,
+     "ci95": [
+      0.5175884238956087,
+      0.5352992248530255
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.5158343,
+     "ci95": [
+      0.508219178443956,
+      0.5249959876063958
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.55225471
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.55060996
+    },
+    "page overlap: mean pos/neg": [
+     0.09044520516227268,
+     0.09097006537251978
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.5514285600000001
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.03905193374761602,
+     0.03928570822529105
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.3177083333333333,
+    "page overlap, bg-subtracted acc": 0.6197916666666666,
+    "timing proximity acc": 0.010416666666666666,
+    "chance": 0.011939962402528625,
+    "mean candidates": 131.25,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  },
+  "host_merge4": {
+   "n_requests": 332,
+   "slice_cycle_ms": 60.9955309992074,
+   "mean_slices_per_window": 13.939759036144578,
+   "mean_pages_per_window": {
+    "page overlap": 1354.0180722891566,
+    "page overlap, bg-subtracted": 626.777108433735
+   },
+   "mean_k": 1.0423074724143846,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.8996333255322742,
+     "ci95": [
+      0.8887219927487663,
+      0.9098483604353398
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.9885687327623748,
+     "ci95": [
+      0.9855988590392407,
+      0.9912024388573785
+     ]
+    },
+    "length": {
+     "auc": 0.4335146092113722,
+     "ci95": [
+      0.40957059576995203,
+      0.4586546754640064
+     ]
+    },
+    "timing": {
+     "auc": 0.5246081448982554,
+     "ci95": [
+      0.49944589124597166,
+      0.5535716865894548
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.7376133498834284,
+     "ci95": [
+      0.7188945808548123,
+      0.7569576006483051
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.8005641943233964
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.8913211241819997
+    },
+    "page overlap: mean pos/neg": [
+     0.3228899530049223,
+     0.06953732167617256
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.9885072623910938
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.5531852650661804,
+     0.02056324811666802
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.50336996,
+     "ci95": [
+      0.4941609673534411,
+      0.5120582417669498
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.501644735,
+     "ci95": [
+      0.495935710669018,
+      0.5075548494815443
+     ]
+    },
+    "length": {
+     "auc": 0.55484362,
+     "ci95": [
+      0.5454378733336179,
+      0.5642155668710135
+     ]
+    },
+    "timing": {
+     "auc": 0.52655401,
+     "ci95": [
+      0.5175884238956087,
+      0.5352992248530255
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.5158343,
+     "ci95": [
+      0.508219178443956,
+      0.5249959876063958
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.55225471
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.55116265
+    },
+    "page overlap: mean pos/neg": [
+     0.06928498527761061,
+     0.06932742797759303
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.5517870500000001
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.02242020476247506,
+     0.02168516512781106
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.2855902777777778,
+    "page overlap, bg-subtracted acc": 0.7473958333333334,
+    "timing proximity acc": 0.010416666666666666,
+    "chance": 0.011939962402528625,
+    "mean candidates": 131.25,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  }
+ },
+ "shared-L0.5": {
+  "setting": "shared",
+  "load": 0.5,
+  "cost": {
+   "uncached prompt tokens": 90125.0,
+   "prompt tokens": 295437.0,
+   "cache hit fraction": 0.6949434227940305,
+   "TTFT mean s": 0.5674758123010201,
+   "TTFT p50 s": 0.5141030605009291,
+   "TTFT p90 s": 0.956180451303226,
+   "ITL mean ms": 43.68558430846951,
+   "ITL p90 ms": 42.24000000000005,
+   "achieved req/s": 0.22164755755700885,
+   "duration s": 2147.5535541490026
+  },
+  "probe": {
+   "same_org": {
+    "raw TTFT": {
+     "auc": 0.9600694444444445,
+     "ci95": [
+      0.868274087024087,
+      1.0
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.8645833333333334,
+     "ci95": [
+      0.7551388888888889,
+      0.9580515297906601
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     736.0,
+     240.0
+    ]
+   },
+   "cross_org": {
+    "raw TTFT": {
+     "auc": 0.9409722222222222,
+     "ci95": [
+      0.8434782608695651,
+      1.0
+     ]
+    },
+    "normalized TTFT": {
+     "auc": 0.923611111111111,
+     "ci95": [
+      0.8412753828009699,
+      0.984199827949828
+     ]
+    },
+    "n": 48,
+    "cached tokens hit/miss": [
+     730.6666666666666,
+     234.66666666666666
+    ]
+   }
+  },
+  "network": {
+   "unpadded": {
+    "app (macro OvR)": 0.5765049634687278,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 262.93411202498504
+   },
+   "padded": {
+    "app (macro OvR)": 0.5218607812476539,
+    "long vs short": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "mean bytes/event": 286.64163475416603
+   }
+  },
+  "host_merge1": {
+   "n_requests": 332,
+   "slice_cycle_ms": 15.425267498358153,
+   "mean_slices_per_window": 37.08734939759036,
+   "mean_pages_per_window": {
+    "page overlap": 1088.2168674698796,
+    "page overlap, bg-subtracted": 657.0301204819277
+   },
+   "mean_k": 1.016537406214912,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.7960861148059165,
+     "ci95": [
+      0.7758631560692248,
+      0.815049307148174
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.887331474903795,
+     "ci95": [
+      0.8746416205094124,
+      0.8997577909638528
+     ]
+    },
+    "length": {
+     "auc": 0.44123358444844046,
+     "ci95": [
+      0.4187986871777735,
+      0.4674720593684766
+     ]
+    },
+    "timing": {
+     "auc": 0.4897737001608598,
+     "ci95": [
+      0.4640588455915081,
+      0.5141533583938213
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.7417933351305394,
+     "ci95": [
+      0.7217785407895846,
+      0.7604134574644313
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.8035969795088888
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.8485555203355838
+    },
+    "page overlap: mean pos/neg": [
+     0.38541853915962704,
+     0.17409587951630748
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.9005327925915612
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.3764175442061243,
+     0.09105147590065772
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.6180289649999999,
+     "ci95": [
+      0.6096447362709791,
+      0.6257056303530955
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.663068825,
+     "ci95": [
+      0.6555609717015893,
+      0.6716408212324952
+     ]
+    },
+    "length": {
+     "auc": 0.551387965,
+     "ci95": [
+      0.5423660672523775,
+      0.5613404027253001
+     ]
+    },
+    "timing": {
+     "auc": 0.49696550000000006,
+     "ci95": [
+      0.48780400344436425,
+      0.5062046044840159
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.51658351,
+     "ci95": [
+      0.508489690416789,
+      0.5257157189126586
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.54215293
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.61008133
+    },
+    "page overlap: mean pos/neg": [
+     0.22040643620164382,
+     0.16224811757879135
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.64451269
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.14183218590061486,
+     0.06891223852713174
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.3229166666666667,
+    "page overlap, bg-subtracted acc": 0.53125,
+    "timing proximity acc": 0.015625,
+    "chance": 0.011872083160073196,
+    "mean candidates": 132.55729166666666,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  },
+  "host_merge4": {
+   "n_requests": 332,
+   "slice_cycle_ms": 61.56284600001527,
+   "mean_slices_per_window": 10.024096385542169,
+   "mean_pages_per_window": {
+    "page overlap": 1149.289156626506,
+    "page overlap, bg-subtracted": 452.73493975903614
+   },
+   "mean_k": 1.0183819155264724,
+   "same-user": {
+    "positives": 581,
+    "negatives": 2324,
+    "page overlap": {
+     "auc": 0.803108178966172,
+     "ci95": [
+      0.7853509926208647,
+      0.820579939859004
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.9308362044193492,
+     "ci95": [
+      0.9180925965394062,
+      0.9434022394221829
+     ]
+    },
+    "length": {
+     "auc": 0.44123358444844046,
+     "ci95": [
+      0.4187986871777735,
+      0.4674720593684766
+     ]
+    },
+    "timing": {
+     "auc": 0.4897737001608598,
+     "ci95": [
+      0.4640588455915081,
+      0.5141533583938213
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.7417933351305394,
+     "ci95": [
+      0.7217785407895846,
+      0.7604134574644313
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.8035969795088888
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.8481267089503823
+    },
+    "page overlap: mean pos/neg": [
+     0.3775989969083931,
+     0.1579432753242107
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.9465311454818537
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.527841484082811,
+     0.058547689494462096
+    ]
+   },
+   "same-app": {
+    "positives": 5000,
+    "negatives": 20000,
+    "page overlap": {
+     "auc": 0.6262491000000001,
+     "ci95": [
+      0.618421815650728,
+      0.6337211697248692
+     ]
+    },
+    "page overlap, bg-subtracted": {
+     "auc": 0.6157755900000002,
+     "ci95": [
+      0.6083470391222503,
+      0.6228019929491816
+     ]
+    },
+    "length": {
+     "auc": 0.551387965,
+     "ci95": [
+      0.5423660672523775,
+      0.5613404027253001
+     ]
+    },
+    "timing": {
+     "auc": 0.49696550000000006,
+     "ci95": [
+      0.48780400344436425,
+      0.5062046044840159
+     ]
+    },
+    "timing proximity": {
+     "auc": 0.51658351,
+     "ci95": [
+      0.508489690416789,
+      0.5257157189126586
+     ]
+    },
+    "baselines (LR)": {
+     "auc": 0.54215293
+    },
+    "baselines + page overlap (LR)": {
+     "auc": 0.6088473900000001
+    },
+    "page overlap: mean pos/neg": [
+     0.20443527386025484,
+     0.1456811412743414
+    ],
+    "baselines + page overlap, bg-subtracted (LR)": {
+     "auc": 0.62761791
+    },
+    "page overlap, bg-subtracted: mean pos/neg": [
+     0.11698870606122531,
+     0.027773153968995233
+    ]
+   },
+   "next-turn": {
+    "page overlap acc": 0.2786458333333333,
+    "page overlap, bg-subtracted acc": 0.6071452565483689,
+    "timing proximity acc": 0.015625,
+    "chance": 0.011872083160073196,
+    "mean candidates": 132.55729166666666,
+    "evaluated": 192,
+    "later turns": 192
+   }
+  }
+ }
+}

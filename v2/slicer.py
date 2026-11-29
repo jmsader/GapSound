@@ -110,6 +110,15 @@ while running and not (stop_file and os.path.exists(stop_file)):
     b = np.zeros(MON.size, dtype=bool); b[acc // SAMPLE] = True
     T0.append(t0); T1.append(t1); BITS.append(np.packbits(b)); COST.append((t0 - c0) + (c1 - t1))
     PARTS.append((c0, c1, cm - c0, t0 - cm, c1 - t1))
+    if len(T0) == 20 and not os.environ.get("SLICER_NO_IDLE_CHECK"):
+        # started before any traffic: an idle server touches (almost) no KV pages. If most monitored pages read as
+        # accessed, the tracer is blind (e.g. transparent huge pages on) -> refuse to produce a useless trace.
+        frac = np.median([np.unpackbits(b).sum() for b in BITS]) / max(1, MON.size)
+        if frac > 0.2:
+            print(f"TRACER_SEES_EVERYTHING: {frac:.0%} of monitored KV pages read as accessed while idle "
+                  f"(transparent huge pages on?) -> aborting", flush=True)
+            sys.exit(2)
+        print(f"slicer: idle check ok ({frac:.1%} of monitored pages accessed while idle)", flush=True)
     if c1 - last_layout > 5.0:                     # pages can move (compaction); refresh the PFN layout
         new = layout()
         if new[1].size != p.size or not np.array_equal(new[1], p):
