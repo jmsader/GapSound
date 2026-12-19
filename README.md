@@ -18,6 +18,21 @@ combination of those fixes, to see where a fix for one attacker helps or hurts a
 Defenses: shared cache, per-org salt, per-user salt, no prefix caching; each with and without response padding.
 Traffic: simulated chat sessions at 10/50/90% of server capacity, plus a memory-pressure pass. Metric: AUROC.
 
+## Findings
+From the paper's run (`results/main/summary.md`) at 50% of server capacity. AUROC, where 0.5 is chance.
+
+**No cache setting stops all three attackers.**
+
+**Per-user salts** stop another user's cache-timing probe (same-org 0.96 → 0.45) but make the host's same-user linking from page accesses stronger (0.80 → 0.90), while same-app linking falls to chance (0.62 → 0.50).
+
+**Per-org salts** stop the cross-org probe (0.91 → 0.55) but not the same-org one (0.87).
+
+**Turning prefix caching off** blocks the probe and weakens the page channel (same-user 0.60), but the host still links a user's requests from timing and size alone (0.79), the network attacker identifies the app better (0.60 → 0.71 unpadded), and p90 time to first token rises from 0.97 s to 4.11 s.
+
+**Response padding** only modestly blunts app identification (0.60 → 0.52 on a shared cache); long versus short replies stay fully distinguishable (1.00).
+
+Takeaway: deployed defenses should be evaluated against all three attackers together, because a fix aimed at one can open or widen another. Tables for 10%, 50% and 90% load are in `results/main/summary.md`, and the memory-pressure pass is in `results/main/pressure/summary.md`.
+
 ## Layout
 - `v2/` — the current experiment (see `v2/README.md` for details and design decisions)
   - `workload.py`, `content.py` — scripted multi-turn chat sessions for four apps (tax, HR, clinic, legal)
